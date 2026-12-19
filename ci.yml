@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Compile every module
+        run: python -m compileall -q .
+      - name: Offline unit + UI-execution tests (no market connection)
+        run: python -m unittest discover -s tests -v
+      - name: Streamlit page smoke test (mock network)
+        run: python tests/smoke_test.py
+      - name: Footprint + order book on every time-frame, live and offline (mock network)
+        run: python tests/smoke_quant_views.py
+      - name: RRG page on every horizon with the real Streamlit runtime (fake Yahoo / mfapi)
+        run: python tests/smoke_rrg_apptest.py

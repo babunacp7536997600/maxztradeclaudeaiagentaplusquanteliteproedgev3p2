@@ -1,0 +1,54 @@
+name: Daily job (data, journal, alerts)
+
+on:
+  schedule:
+    # GitHub cron is UTC.  03:30 UTC = 09:00 IST pre-market plan;  13:30 UTC = 19:00 IST end-of-day job.  Mon-Fri.
+    - cron: "30 3 * * 1-5"
+    - cron: "30 13 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "eod or morning"
+        default: "eod"
+      train_meta:
+        description: "Also train the ML meta-label filter (true/false)"
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run job
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ -z "$MODE" ]; then
+            H=$(date -u +%H)
+            if [ "$H" -lt 8 ]; then MODE=morning; else MODE=eod; fi
+          fi
+          EXTRA=""
+          if [ "${{ github.event.inputs.train_meta }}" = "true" ]; then EXTRA="--train-meta"; fi
+          python pipeline/daily_job.py --mode "$MODE" $EXTRA
+      - name: Commit data_store
+        run: |
+          git config user.name "daily-job"
+          git config user.email "daily-job@users.noreply.github.com"
+          git add data_store
+          git diff --cached --quiet || (git commit -m "data_store update $(date -u +%F\ %H:%M)" && git push)

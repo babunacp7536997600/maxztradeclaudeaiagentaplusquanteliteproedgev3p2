@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;height:100%;background:#0b0e14;color:#c9d1d9;font:12px -apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+#tb{height:36px;display:flex;align-items:center;gap:4px;padding:0 8px;border-bottom:1px solid #1c2433;background:#0f141d;white-space:nowrap;overflow-x:auto}
+#tb b{font-size:13px;color:#e6edf3;margin-right:6px}.tf{padding:3px 6px;border-radius:4px;cursor:pointer;color:#9aa4b2}.tf:hover{background:#1c2433}.tf.on{background:#1f3a66;color:#fff}
+#fx{padding:3px 9px;border:1px solid #2a3547;border-radius:4px;cursor:pointer;background:#141b27;color:#e6edf3;margin-left:6px}#st{margin-left:auto;color:#9aa4b2;padding-left:10px}#st a{color:#6b7a90;text-decoration:none;margin-left:8px}
+#menu{display:none;position:absolute;top:38px;right:8px;width:330px;z-index:20;background:#141b27;border:1px solid #2a3547;border-radius:6px;padding:6px 8px;max-height:80%;overflow:auto}#menu.show{display:block}
+.mr{display:flex;justify-content:space-between;align-items:center;padding:3px 2px}.mr label{cursor:pointer;color:#e6edf3}.gear{cursor:pointer;padding:0 6px;color:#9aa4b2}.gear:hover{color:#fff}
+.set{background:#0f141d;border:1px solid #243049;border-radius:4px;padding:6px 8px;margin:2px 0 6px}.sr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:3px 0}
+.sr input{width:84px;background:#141b27;color:#e6edf3;border:1px solid #2a3547;border-radius:3px;padding:2px 4px}.sr input[type=color]{padding:0;height:22px;width:44px}
+.rs{color:#60a5fa;cursor:pointer;font-size:11px}.hint{color:#6b7a90;font-size:10px;margin-top:4px}
+#w{position:relative;height:calc(100% - 37px)}#chart{position:absolute;inset:0}#ov{position:absolute;inset:0;pointer-events:none}
+#ohlc{position:absolute;left:8px;top:6px;z-index:5;font-size:12px}#pills{position:absolute;left:8px;top:26px;z-index:5;display:flex;flex-direction:column;gap:2px}
+.pill{background:rgba(20,27,39,.85);border:1px solid #243049;border-radius:3px;padding:1px 6px;width:max-content;color:#cbd5e1}.pill span{cursor:pointer}.pill span:hover{color:#fff}
+#eng{position:absolute;right:70px;top:6px;z-index:5;display:flex;gap:4px}.ep{background:rgba(20,27,39,.85);border:1px solid #243049;border-radius:3px;padding:1px 6px}.ep.g{border-color:#22c55e;color:#4ade80}.ep.r{border-color:#ef4444;color:#f87171}
+#sbox{position:absolute;left:8px;bottom:34px;z-index:5;display:none;gap:6px;flex-wrap:wrap;max-width:60%}.bx{background:rgba(15,23,42,.88);border:1px solid #334155;border-radius:4px;padding:4px 8px;min-width:118px}.bx div{display:flex;justify-content:space-between;gap:10px}
+.bx i{font-style:normal}.y{color:#22c55e}.n{color:#94a3b8}.foot{width:100%;color:#94a3b8;font-size:10px}
+</style></head><body>
+<div id="tb"><b id="ttl"></b><span id="tfs"></span><span id="fx">ƒx Indicators</span><span id="st"></span></div>
+<div id="menu"></div>
+<div id="w"><div id="chart"></div><canvas id="ov"></canvas><div id="ohlc"></div><div id="pills"></div><div id="eng"></div><div id="sbox"></div></div>
+<script src="lightweight-charts.standalone.production.js"></script><script src="chart.js"></script></body></html>
